@@ -1,0 +1,20 @@
+port: 7880
+log_level: info
+
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 60000
+  use_external_ip: true
+
+redis:
+  address: redis:6379
+
+keys:
+  CHANGE_ME_API_KEY: CHANGE_ME_API_SECRET
+
+turn:
+  enabled: true
+  # For production set this to turn.yourdomain.com and configure TLS/reverse proxy.
+  domain: turn.yourdomain.com
+  udp_port: 3478

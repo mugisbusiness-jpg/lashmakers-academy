@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - livekit_redis:/data
+
+  livekit:
+    image: livekit/livekit-server:latest
+    restart: unless-stopped
+    depends_on:
+      - redis
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    network_mode: host
+    # LiveKit recommends host networking for production WebRTC performance.
+    # With host networking, Redis must be reachable at the address in livekit.yaml.
+    # If you use this exact compose file, change redis.address to 127.0.0.1:6379
+    # and run Redis with host networking too, or use LiveKit's official VM generator.
+
+volumes:
+  livekit_redis:
