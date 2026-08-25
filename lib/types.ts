@@ -1,58 +1,44 @@
-export type Plan = "guest" | "essential" | "pro" | "elite";
-
-export type Member = {
-  id: string;
-  name: string;
-  email: string;
-  plan: Plan;
-  subscription_status: "active" | "trialing" | "past_due" | "canceled" | "none";
+export type FeatureSettings = {
+  videoStore: boolean;
+  liveClasses: boolean;
+  studentLibrary: boolean;
+  previews: boolean;
+  testimonials: boolean;
+  invitationCodes: boolean;
+  memberships: boolean;
 };
 
-export type Course = {
-  id: string;
-  slug: string;
-  title: string;
-  summary: string;
-  description: string;
-  cover_url: string | null;
-  duration_minutes: number;
-  required_plan: Plan;
-  published: boolean;
-  lessons?: Lesson[];
-};
-
-export type Lesson = {
-  id: string;
-  course_id: string;
-  title: string;
-  description: string;
-  position: number;
-  duration_minutes: number;
-  video_url: string | null;
-  preview: boolean;
-};
-
-export type LiveSession = {
+export type VideoCourse = {
   id: string;
   title: string;
+  category: string;
+  duration: string;
+  price: number;
+  accessDays: number;
+  visible: boolean;
+  level: string;
   description: string;
-  room_name: string;
-  starts_at: string;
-  duration_minutes: number;
-  required_plan: Plan;
-  status: "scheduled" | "live" | "ended";
-  mode: "classroom" | "broadcast";
-  instructor: string;
+  lessons: number;
+  accent: string;
 };
 
-export type AccessCode = {
+export type LiveClass = {
   id: string;
-  code: string;
-  label: string;
-  active: boolean;
-  member_id: string | null;
-  plan: Plan;
-  max_uses: number;
-  uses_count: number;
-  expires_at: string | null;
+  title: string;
+  date: string;
+  time: string;
+  price: number;
+  seats: number;
+  description: string;
+};
+
+export type Purchase = {
+  id: string;
+  type: "video" | "live";
+  title: string;
+  price: number;
+  purchasedAt: string;
+  videoId?: string;
+  liveId?: string;
+  expiresAt?: string;
 };
